@@ -1,0 +1,28 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial6.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial6.Solution",
+  "theorem_names": [
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.isProbabilityMeasure_discreteMeasure",
+    "SGF.hasFiniteMoment_discreteMeasure",
+    "SGF.existsUnique_logPartition",
+    "SGF.persistent_necessary",
+    "SGF.FastText.fast_expansion",
+    "SGF.SlowText.Data.selection_exists",
+    "SGF.SlowText.Data.basis_change",
+    "SGF.SlowText.Data.a_entries",
+    "SGF.SlowText.Data.gram_lower",
+    "SGF.SlowText.Data.old_J",
+    "SGF.SlowText.Data.rho_curve",
+    "SGF.small_initial_variance",
+    "SGF.energy_coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

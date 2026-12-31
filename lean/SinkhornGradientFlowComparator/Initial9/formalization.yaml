@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Sinkhorn gradient flow from Gaussian initial laws, part 9 of 11 (steps of the proofs around Proposition 7.1)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Proposition 7.1 is stated again as the
+    result to which this part of the paper leads: In high dimension there are nearly Gaussian analytic targets for
+    which the iteration from a small Gaussian keeps 98 percent of its mass in a small tube around finitely many
+    curves. The configuration states 3 steps of the text, the proofs and the appendices (l. 17767 to 18660 of the
+    manuscript), for example: graded two-sided bound for the moment energy matrix K; confinement of the auxiliary
+    polygon.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 3 declarations of this configuration that the metadata lists. Proposition 7.1 is stated here
+    again and listed in another configuration. The count of open proofs refers to the library and the Solution; in
+    the Challenge every proof is replaced by `sorry` on purpose. The other results of the paper are in the other
+    configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.SlowText.Data.graded"
+      file: "lean/SinkhornGradientFlow/Slow/GradedMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Initial9/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.EndText.confine_polygon_of"
+      file: "lean/SinkhornGradientFlow/Flow/ConfinePolygon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Initial9/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.small_initial_variance_of"
+      file: "lean/SinkhornGradientFlow/Flow/SmallVarianceOf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Initial9/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "N379, l. 17767"
+      lean: "SGF.SlowText.Data.graded"
+      module: "SinkhornGradientFlow.Slow.GradedMain"
+      status: "proved"
+    - source: "N403, l. 18660"
+      lean: "SGF.EndText.confine_polygon_of"
+      module: "SinkhornGradientFlow.Flow.ConfinePolygon"
+      status: "proved"
+    - source: "N403, l. 18660"
+      lean: "SGF.small_initial_variance_of"
+      module: "SinkhornGradientFlow.Flow.SmallVarianceOf"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

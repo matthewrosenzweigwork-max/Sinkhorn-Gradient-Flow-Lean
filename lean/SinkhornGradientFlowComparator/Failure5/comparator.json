@@ -1,0 +1,33 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Failure5.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Failure5.Solution",
+  "theorem_names": [
+    "SGF.cubature_three_four",
+    "SGF.cubature_nine",
+    "SGF.Arr.motion_mass",
+    "SGF.Arr.inverse_heat",
+    "SGF.Arr.cutoff_factor",
+    "SGF.Arr.heat_cutoff_factor",
+    "SGF.Arr.high_frequency",
+    "SGF.Arr.heat_array_limit",
+    "SGF.Arr.cutoff_heat_array",
+    "SGF.Arr.finite_fourier_measures",
+    "SGF.Arr.truncation_interior",
+    "SGF.Arr.gradient_continuous",
+    "SGF.Arr.truncated_lower_bound",
+    "SGF.Arr.exterior_inequalities",
+    "SGF.Arr.truncated_heat",
+    "SGF.Arr.second_factor_limit",
+    "SGF.Arr.ratio_derivatives",
+    "SGF.Arr.log_ratio_concave",
+    "SGF.Arr.interior_critical_points",
+    "SGF.Arr.oscillatory_difference",
+    "SGF.Arr.residual",
+    "SGF.Arr.exists_smallResidual"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

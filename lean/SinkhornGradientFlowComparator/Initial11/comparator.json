@@ -1,0 +1,19 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial11.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial11.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.EndText.start_stage_of",
+    "SGF.EndText.flow_stage_of",
+    "SGF.small_initial_variance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

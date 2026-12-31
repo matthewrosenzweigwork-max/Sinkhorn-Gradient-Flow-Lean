@@ -1,0 +1,690 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Convergence of the Sinkhorn gradient flow to Gaussian targets, part 1 of 2 (Theorem 2.3, Proposition 2.4, Proposition 4.1, Remark 4.2, Lemma 4.3)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Theorem 2.3: For a nondegenerate Gaussian
+    target the flow converges in W_2 from every absolutely continuous initial law of finite second moment; for finite
+    relative entropy the time integral of the divergence is bounded, and the uniform rate in W_2 is of order (1+log
+    t)^(-1/2), which is sharp for the standard Gaussian. Proposition 2.4: For suitable product densities with factors
+    of variance one and curvature between m < 1 and L > 1, paired with the standard Gaussian in high dimension d as
+    initial law or as target, the total variation distance between the flow and its target stays exponentially close
+    to one up to time exp(c d^(1/3)). Proposition 4.1: For a Gaussian target the Sinkhorn divergence is bounded by an
+    explicit combination of the conditional variance defects. Remark 4.2: The W_2 distance of the flow to a Gaussian
+    target may increase initially. Lemma 4.3: A quantitative stability estimate: W_2^2(q,p) is bounded by C/R^2 + C
+    exp(C R^2) sqrt(S_eps(q,p)) for laws with a common Gaussian moment. It also states 60 further claims of the text,
+    the proofs and the appendices (l. 634 to 5070 of the manuscript), for example: a stationary measure s and p have
+    the same mean; W_2^2(q_t,q_0) <= t S_eps(q_0,p) by dissipation; relative entropy of the cross rows; integrated
+    identity for eps(H(q_T)-H(q_0)); oscillatory perturbation v P v of the self plan.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 65 declarations of this configuration that the metadata lists. The count of open proofs refers
+    to the library and the Solution; in the Challenge every proof is replaced by `sorry` on purpose. The other
+    results of the paper are in the other configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.halving_time"
+      file: "lean/SinkhornGradientFlow/Nested/HalvingTime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gaussian_convergence"
+      file: "lean/SinkhornGradientFlow/Flow/GaussianMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsStationary.integral_id_eq"
+      file: "lean/SinkhornGradientFlow/Flow/Duhamel.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsStationary.integral_divergence_eq"
+      file: "lean/SinkhornGradientFlow/Flow/MeanDivergence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.stationary_covariance"
+      file: "lean/SinkhornGradientFlow/Nested/StationaryCovariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.mem_stationaryAbove_of_maximal"
+      file: "lean/SinkhornGradientFlow/Flow/MaximalVariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsStationary.sinkhornDiv_gaussian_le"
+      file: "lean/SinkhornGradientFlow/Flow/GaussianConvergence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.stationaryAbove_gaussian"
+      file: "lean/SinkhornGradientFlow/Flow/GaussianConvergence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.selfDefect_add_crossDefect"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossSquare.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.dist_sq_le"
+      file: "lean/SinkhornGradientFlow/Flow/Travel.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.delay"
+      file: "lean/SinkhornGradientFlow/Flow/Delay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.existsUnique_isCorrelation"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/Reference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.optimality"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/Optimality.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gausskernel"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/Reference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.optimalPlan_gaussian"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/Reference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.isGaussian_optimalPlan"
+      file: "lean/SinkhornGradientFlow/Nested/GaussianMidpoint.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gaussian_comparison"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/GaussianComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gibp"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossSquare.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.klDiv_coupling_eq"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossEntropy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.selfExcess_eq"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossEntropy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.klDiv_withDensity_multivariateGaussian_diagonal_le"
+      file: "lean/SinkhornGradientFlow/Functional/Gaussian.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.rowLaw_eq_rowRatio"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossSobolev.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.cross_score"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/CrossSobolev.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.distance_may_increase"
+      file: "lean/SinkhornGradientFlow/GaussianTarget/DistanceIncrease.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.hasDerivWithinAt_weighted_moment"
+      file: "lean/SinkhornGradientFlow/Flow/TimeIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.entropy"
+      file: "lean/SinkhornGradientFlow/Flow/EntropyFlow.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.entropy_flow"
+      file: "lean/SinkhornGradientFlow/Flow/GaussianEntropy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.divergence_eq_deriv_payoff"
+      file: "lean/SinkhornGradientFlow/Flow/TimeIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.entropy_second_moments"
+      file: "lean/SinkhornGradientFlow/Flow/TimeIntegral.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.integral_defect"
+      file: "lean/SinkhornGradientFlow/Flow/TimeIntegralFunctional.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.entFunctional_coercive"
+      file: "lean/SinkhornGradientFlow/Flow/TimeIntegralBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.fourier_inverse"
+      file: "lean/SinkhornGradientFlow/Inverse/FourierInverse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.exists_selfFactor_univ_le"
+      file: "lean/SinkhornGradientFlow/Nested/FactorCubes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.kernelFourier_eq"
+      file: "lean/SinkhornGradientFlow/Nested/FourierEnergy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.fourier_energy"
+      file: "lean/SinkhornGradientFlow/Nested/FourierEnergy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.fourier_cutoff"
+      file: "lean/SinkhornGradientFlow/Nested/FourierEnergy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gaussian_rate_upper"
+      file: "lean/SinkhornGradientFlow/Flow/UpperRate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsCharacteristicCurve.travel"
+      file: "lean/SinkhornGradientFlow/Nested/UpperBoundSteps.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.osc_density"
+      file: "lean/SinkhornGradientFlow/Nested/OscDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.osc_energy"
+      file: "lean/SinkhornGradientFlow/Nested/OscDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.osc_cross"
+      file: "lean/SinkhornGradientFlow/Nested/OscDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.osc_estimates"
+      file: "lean/SinkhornGradientFlow/Nested/OscEstimates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.osc_initial"
+      file: "lean/SinkhornGradientFlow/Nested/OscEstimates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.scalar_delay"
+      file: "lean/SinkhornGradientFlow/Flow/ScalarDelay.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.scalar_delay_travel"
+      file: "lean/SinkhornGradientFlow/Flow/FactorTravel.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.tendsto_klDiv_atTop"
+      file: "lean/SinkhornGradientFlow/Nested/EntropyEscape.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.continuous_payoff_left"
+      file: "lean/SinkhornGradientFlow/Nested/EntropyEscape.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.abs_integral_gaussLog_le"
+      file: "lean/SinkhornGradientFlow/Nested/EntropyEscape.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.integral_sq_sub_totalVar"
+      file: "lean/SinkhornGradientFlow/Nested/EntropyEscape.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IsFlow.entropy_escape"
+      file: "lean/SinkhornGradientFlow/Nested/EntropyEscape.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.exists_relative_potential"
+      file: "lean/SinkhornGradientFlow/Nested/TargetScore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.gibp_target"
+      file: "lean/SinkhornGradientFlow/Nested/TargetScore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.crossDefect_target"
+      file: "lean/SinkhornGradientFlow/Nested/TargetScore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.defect_target"
+      file: "lean/SinkhornGradientFlow/Nested/TargetScore.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.cross_score_target"
+      file: "lean/SinkhornGradientFlow/Nested/TargetComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.not_tendsto_of_finset_support"
+      file: "lean/SinkhornGradientFlow/Nested/FiniteSupport.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Gaussian1/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "l. 634–643"
+      lean: "SGF.halving_time"
+      module: "SinkhornGradientFlow.Nested.HalvingTime"
+      status: "proved"
+    - source: "Theorem 2.3, l. 1051–1078; N103, l. 4571"
+      lean: "SGF.gaussian_convergence"
+      module: "SinkhornGradientFlow.Flow.GaussianMain"
+      status: "proved"
+    - source: "N018, l. 1091"
+      lean: "SGF.IsStationary.integral_id_eq"
+      module: "SinkhornGradientFlow.Flow.Duhamel"
+      status: "proved"
+    - source: "N019, l. 1094"
+      lean: "SGF.IsStationary.integral_divergence_eq"
+      module: "SinkhornGradientFlow.Flow.MeanDivergence"
+      status: "proved"
+    - source: "N019, l. 1094"
+      lean: "SGF.stationary_covariance"
+      module: "SinkhornGradientFlow.Nested.StationaryCovariance"
+      status: "proved"
+    - source: "N021, l. 1132"
+      lean: "SGF.stationaryAbove"
+      module: "SinkhornGradientFlow.Defs.Flow"
+      status: "definition"
+    - source: "N021, l. 1132; N068, l. 3346"
+      lean: "SGF.IsFlow.mem_stationaryAbove_of_maximal"
+      module: "SinkhornGradientFlow.Flow.MaximalVariance"
+      status: "proved"
+    - source: "N022, l. 1142"
+      lean: "SGF.IsStationary.sinkhornDiv_gaussian_le"
+      module: "SinkhornGradientFlow.Flow.GaussianConvergence"
+      status: "proved"
+    - source: "N022, l. 1142"
+      lean: "SGF.stationaryAbove_gaussian"
+      module: "SinkhornGradientFlow.Flow.GaussianConvergence"
+      status: "proved"
+    - source: "N023, l. 1190"
+      lean: "SGF.selfDefect_add_crossDefect"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossSquare"
+      status: "proved"
+    - source: "N024, l. 1297; N104, l. 4610"
+      lean: "SGF.IsFlow.dist_sq_le"
+      module: "SinkhornGradientFlow.Flow.Travel"
+      status: "proved"
+    - source: "Proposition 2.4, l. 1307–1321"
+      lean: "SGF.delay"
+      module: "SinkhornGradientFlow.Flow.Delay"
+      status: "proved"
+    - source: "N076, l. 3834"
+      lean: "SGF.IsCorrelation"
+      module: "SinkhornGradientFlow.DefsB.Rest1"
+      status: "definition"
+    - source: "N076, l. 3834"
+      lean: "SGF.existsUnique_isCorrelation"
+      module: "SinkhornGradientFlow.GaussianTarget.Reference"
+      status: "proved"
+    - source: "N077, l. 3847"
+      lean: "SGF.optimality"
+      module: "SinkhornGradientFlow.GaussianTarget.Optimality"
+      status: "proved"
+    - source: "N078, l. 3869"
+      lean: "SGF.gausskernel"
+      module: "SinkhornGradientFlow.GaussianTarget.Reference"
+      status: "proved"
+    - source: "N078, l. 3869"
+      lean: "SGF.optimalPlan_gaussian"
+      module: "SinkhornGradientFlow.GaussianTarget.Reference"
+      status: "proved"
+    - source: "N079, l. 3900"
+      lean: "SGF.smoothMidpoint"
+      module: "SinkhornGradientFlow.DefsB.Rest1"
+      status: "definition"
+    - source: "N079, l. 3900"
+      lean: "SGF.midMean"
+      module: "SinkhornGradientFlow.GaussianTarget.SelfSquare"
+      status: "definition"
+    - source: "N079, l. 3900"
+      lean: "SGF.midM"
+      module: "SinkhornGradientFlow.GaussianTarget.Bridge"
+      status: "definition"
+    - source: "N079, l. 3900"
+      lean: "SGF.isGaussian_optimalPlan"
+      module: "SinkhornGradientFlow.Nested.GaussianMidpoint"
+      status: "proved"
+    - source: "N080, l. 3909"
+      lean: "SGF.selfDefect"
+      module: "SinkhornGradientFlow.DefsB.Rest1"
+      status: "definition"
+    - source: "N080, l. 3909"
+      lean: "SGF.crossDefect"
+      module: "SinkhornGradientFlow.DefsB.Rest1"
+      status: "definition"
+    - source: "N080, l. 3909"
+      lean: "SGF.defect"
+      module: "SinkhornGradientFlow.DefsB.Rest1"
+      status: "definition"
+    - source: "Proposition 4.1, l. 3922–3935; N023, l. 1190"
+      lean: "SGF.gaussian_comparison"
+      module: "SinkhornGradientFlow.GaussianTarget.GaussianComparison"
+      status: "proved"
+    - source: "N083, l. 4005"
+      lean: "SGF.gibp"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossSquare"
+      status: "proved"
+    - source: "N084, l. 4047"
+      lean: "SGF.klDiv_coupling_eq"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossEntropy"
+      status: "proved"
+    - source: "N085, l. 4053"
+      lean: "SGF.selfExcess_eq"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossEntropy"
+      status: "proved"
+    - source: "N086, l. 4061"
+      lean: "SGF.klDiv_withDensity_multivariateGaussian_diagonal_le"
+      module: "SinkhornGradientFlow.Functional.Gaussian"
+      status: "proved"
+    - source: "N087, l. 4078"
+      lean: "SGF.rowLaw_eq_rowRatio"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossSobolev"
+      status: "proved"
+    - source: "N087, l. 4078"
+      lean: "SGF.cross_score"
+      module: "SinkhornGradientFlow.GaussianTarget.CrossSobolev"
+      status: "proved"
+    - source: "Remark 4.2, l. 4218–4324"
+      lean: "SGF.distance_may_increase"
+      module: "SinkhornGradientFlow.GaussianTarget.DistanceIncrease"
+      status: "proved"
+    - source: "N093, l. 4330"
+      lean: "SGF.IsFlow.hasDerivWithinAt_weighted_moment"
+      module: "SinkhornGradientFlow.Flow.TimeIntegral"
+      status: "proved"
+    - source: "N094, l. 4362"
+      lean: "SGF.IsFlow.entropy"
+      module: "SinkhornGradientFlow.Flow.EntropyFlow"
+      status: "proved"
+    - source: "N094, l. 4362"
+      lean: "SGF.entropy_flow"
+      module: "SinkhornGradientFlow.Flow.GaussianEntropy"
+      status: "proved"
+    - source: "N095, l. 4375"
+      lean: "SGF.IsFlow.divergence_eq_deriv_payoff"
+      module: "SinkhornGradientFlow.Flow.TimeIntegral"
+      status: "proved"
+    - source: "N096, l. 4380"
+      lean: "SGF.IsFlow.entropy_second_moments"
+      module: "SinkhornGradientFlow.Flow.TimeIntegral"
+      status: "proved"
+    - source: "N097, l. 4390"
+      lean: "SGF.entFunctional"
+      module: "SinkhornGradientFlow.Flow.TimeIntegralFunctional"
+      status: "definition"
+    - source: "N098, l. 4399"
+      lean: "SGF.IsFlow.integral_defect"
+      module: "SinkhornGradientFlow.Flow.TimeIntegralFunctional"
+      status: "proved"
+    - source: "N099, l. 4404"
+      lean: "SGF.entFunctional_coercive"
+      module: "SinkhornGradientFlow.Flow.TimeIntegralBounds"
+      status: "proved"
+    - source: "Lemma 4.3, l. 4483–4490"
+      lean: "SGF.fourier_inverse"
+      module: "SinkhornGradientFlow.Inverse.FourierInverse"
+      status: "proved"
+    - source: "N101, l. 4510"
+      lean: "SGF.exists_selfFactor_univ_le"
+      module: "SinkhornGradientFlow.Nested.FactorCubes"
+      status: "proved"
+    - source: "N101, l. 4510"
+      lean: "SGF.kernelFourier_eq"
+      module: "SinkhornGradientFlow.Nested.FourierEnergy"
+      status: "proved"
+    - source: "N101, l. 4510; N102, l. 4534"
+      lean: "SGF.fourier_energy"
+      module: "SinkhornGradientFlow.Nested.FourierEnergy"
+      status: "proved"
+    - source: "N101, l. 4510; N102, l. 4534"
+      lean: "SGF.fourier_cutoff"
+      module: "SinkhornGradientFlow.Nested.FourierEnergy"
+      status: "proved"
+    - source: "N103, l. 4571"
+      lean: "SGF.gaussian_rate_upper"
+      module: "SinkhornGradientFlow.Flow.UpperRate"
+      status: "proved"
+    - source: "N104, l. 4610"
+      lean: "SGF.IsCharacteristicCurve.travel"
+      module: "SinkhornGradientFlow.Nested.UpperBoundSteps"
+      status: "proved"
+    - source: "N105, l. 4624"
+      lean: "SGF.osc_density"
+      module: "SinkhornGradientFlow.Nested.OscDensity"
+      status: "proved"
+    - source: "N106, l. 4629"
+      lean: "SGF.osc_energy"
+      module: "SinkhornGradientFlow.Nested.OscDensity"
+      status: "proved"
+    - source: "N107, l. 4648"
+      lean: "SGF.osc_cross"
+      module: "SinkhornGradientFlow.Nested.OscDensity"
+      status: "proved"
+    - source: "N108, l. 4686"
+      lean: "SGF.osc_estimates"
+      module: "SinkhornGradientFlow.Nested.OscEstimates"
+      status: "proved"
+    - source: "N109, l. 4706"
+      lean: "SGF.osc_initial"
+      module: "SinkhornGradientFlow.Nested.OscEstimates"
+      status: "proved"
+    - source: "N110, l. 4815"
+      lean: "SGF.scalar_delay"
+      module: "SinkhornGradientFlow.Flow.ScalarDelay"
+      status: "proved"
+    - source: "N112, l. 4855"
+      lean: "SGF.scalar_delay_travel"
+      module: "SinkhornGradientFlow.Flow.FactorTravel"
+      status: "proved"
+    - source: "N113, l. 4943"
+      lean: "SGF.IsFlow.tendsto_klDiv_atTop"
+      module: "SinkhornGradientFlow.Nested.EntropyEscape"
+      status: "proved"
+    - source: "N113, l. 4943"
+      lean: "SGF.continuous_payoff_left"
+      module: "SinkhornGradientFlow.Nested.EntropyEscape"
+      status: "proved"
+    - source: "N113, l. 4943"
+      lean: "SGF.abs_integral_gaussLog_le"
+      module: "SinkhornGradientFlow.Nested.EntropyEscape"
+      status: "proved"
+    - source: "N113, l. 4943"
+      lean: "SGF.IsFlow.integral_sq_sub_totalVar"
+      module: "SinkhornGradientFlow.Nested.EntropyEscape"
+      status: "proved"
+    - source: "N113, l. 4943"
+      lean: "SGF.IsFlow.entropy_escape"
+      module: "SinkhornGradientFlow.Nested.EntropyEscape"
+      status: "proved"
+    - source: "N114, l. 4989"
+      lean: "SGF.exists_relative_potential"
+      module: "SinkhornGradientFlow.Nested.TargetScore"
+      status: "proved"
+    - source: "N114, l. 4989"
+      lean: "SGF.gibp_target"
+      module: "SinkhornGradientFlow.Nested.TargetScore"
+      status: "proved"
+    - source: "N114, l. 4989"
+      lean: "SGF.crossDefect_target"
+      module: "SinkhornGradientFlow.Nested.TargetScore"
+      status: "proved"
+    - source: "N114, l. 4989"
+      lean: "SGF.defect_target"
+      module: "SinkhornGradientFlow.Nested.TargetScore"
+      status: "proved"
+    - source: "N115, l. 4993"
+      lean: "SGF.cross_score_target"
+      module: "SinkhornGradientFlow.Nested.TargetComparison"
+      status: "proved"
+    - source: "N117, l. 5070"
+      lean: "SGF.not_tendsto_of_finset_support"
+      module: "SinkhornGradientFlow.Nested.FiniteSupport"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

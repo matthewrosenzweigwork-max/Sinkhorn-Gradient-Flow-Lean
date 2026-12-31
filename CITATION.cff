@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the paper."
+title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence: a Lean 4 formalization"
+abstract: >-
+  A Lean 4 formalization, with Mathlib and Tau Ceti, of M. Rosenzweig, "Convergence and nonconvergence of the
+  Wasserstein gradient flow of the Sinkhorn divergence": the 60 numbered results and the further claims of the text,
+  the proofs and the appendices. The formal proofs use only the standard axioms.
+type: software
+authors:
+  - family-names: Rosenzweig
+    given-names: Matthew
+    affiliation: "Carnegie Mellon University"
+repository-code: "https://github.com/matthewrosenzweigwork-max/Sinkhorn-Gradient-Flow-Lean"
+keywords:
+  - Lean
+  - mathlib
+  - formal verification
+  - optimal transport
+  - entropic optimal transport
+  - Sinkhorn divergence
+  - Wasserstein gradient flow
+  - particle methods
+license: Apache-2.0
+references:
+  - type: article
+    status: preprint
+    title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - family-names: Rosenzweig
+        given-names: Matthew
+    year: 2026
+    date-published: 2026-12-27
+    version: "1"
+    url: "https://hexagonmath.org/2612.09622v1"
+    identifiers:
+      - type: other
+        value: "hexagon:2612.09622v1"
+        description: "Hexagon preprint, version 1"
+    notes: "Hexagon preprint hexagon:2612.09622v1"

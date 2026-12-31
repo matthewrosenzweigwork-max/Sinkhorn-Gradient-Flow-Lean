@@ -1,0 +1,27 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Failure7.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Failure7.Solution",
+  "theorem_names": [
+    "SGF.existsUnique_conditionalMean",
+    "SGF.ArraySpec.smallJets_c",
+    "SGF.ArraySpec.residual",
+    "SGF.ArraySpec.factor_bounds",
+    "SGF.ArraySpec.inward",
+    "SGF.ArraySpec.exists_critical",
+    "SGF.ArraySpec.exists_laws",
+    "SGF.ArraySpec.logV_small",
+    "SGF.ArraySpec.tendsto_first",
+    "SGF.background",
+    "SGF.Arr.dg_apply",
+    "SGF.Arr.dgL_apply",
+    "SGF.Arr.Data.OK.sqrt_pos",
+    "SGF.Arr.exists_pair",
+    "SGF.Arr.critical_sites_strict",
+    "SGF.Arr.critical_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

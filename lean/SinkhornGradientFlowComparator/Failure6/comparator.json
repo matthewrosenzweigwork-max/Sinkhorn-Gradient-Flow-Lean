@@ -1,0 +1,33 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Failure6.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Failure6.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.existsUnique_optimalPlan",
+    "SGF.exists_isDualPair_self",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.memLp_condMean_comp",
+    "SGF.cubature_five",
+    "SGF.Lin.IsTest.memLp",
+    "SGF.Lin.limit_identification",
+    "SGF.Lin.residual_le",
+    "SGF.Arr.Data.OK.exists_scale",
+    "SGF.Arr.complex_sums",
+    "SGF.Arr.complex_rate",
+    "SGF.Arr.ratio_at_sites",
+    "SGF.Arr.ratio_near_one",
+    "SGF.Arr.complex_quotient",
+    "SGF.Arr.complex_quotient_limit",
+    "SGF.Arr.first_law_limit",
+    "SGF.Arr.target_density",
+    "SGF.Arr.target_log_ratio",
+    "SGF.Arr.truncated_transforms",
+    "SGF.Arr.target_on_boxes",
+    "SGF.Arr.marginals_tendsto"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

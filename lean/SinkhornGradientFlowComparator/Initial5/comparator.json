@@ -1,0 +1,28 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial5.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial5.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.target_change",
+    "SGF.code_moments",
+    "SGF.code_rank",
+    "SGF.EndText.field_speed",
+    "SGF.SlowText.Data.cut_tail",
+    "SGF.EndText.path_residual",
+    "SGF.EndText.orbit_length",
+    "SGF.EndText.comparison",
+    "SGF.EndText.start_stage_ratio",
+    "SGF.EndText.start_stage",
+    "SGF.EndText.flow_stage",
+    "SGF.slow_confinement",
+    "SGF.EndText.confine_polygon",
+    "SGF.SlowText.Data.local_existence",
+    "SGF.not_firstContactAsPrinted"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

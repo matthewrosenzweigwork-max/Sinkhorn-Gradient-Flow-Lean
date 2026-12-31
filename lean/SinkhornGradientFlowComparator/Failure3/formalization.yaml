@@ -1,0 +1,483 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lyapunov stability and failure of convergence for the Sinkhorn gradient flow, part 3 of 7 (Lemma 5.1, Corollary 5.3, Corollary 5.4)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Lemma 5.1: Near a strict finite
+    equilibrium the particle iteration with a small bounded forcing stays near the equilibrium for all time.
+    Corollary 5.3: In that situation the relative entropy with respect to the target grows at least linearly and the
+    total variation distance tends to one. Corollary 5.4: There is also a counterexample on a compact convex ball. It
+    also states 37 further claims of the text, the proofs and the appendices (l. 414 to 7715 of the manuscript), for
+    example: dilation covariance of plans, velocity, flow and iteration; concentration arbitrarily close to a fixed
+    target; TV -> 1, KL two-sided; grad P, H -> P f_H and H -> grad P f_H are Hilbert-Schmidt; the linearised
+    operator is compact; directional derivative of the label velocity; first-order expansion of the plans.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 40 declarations of this configuration that the metadata lists. The count of open proofs refers
+    to the library and the Solution; in the Challenge every proof is replaced by `sorry` on purpose. The other
+    results of the paper are in the other configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.dilation"
+      file: "lean/SinkhornGradientFlow/Independent/DilationStatement.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.OneTarget.negative_divergence"
+      file: "lean/SinkhornGradientFlow/Dense/EntropyTarget.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.OneTarget.mixture_initial"
+      file: "lean/SinkhornGradientFlow/Dense/MixtureInitial.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.existsUnique_isLinearization"
+      file: "lean/SinkhornGradientFlow/Nested/LinearizedUnique.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.isLinearization_iff"
+      file: "lean/SinkhornGradientFlow/Nested/LinearizedUnique.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.exists_linearized_operator"
+      file: "lean/SinkhornGradientFlow/Linear/Generator.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.linformula_clause"
+      file: "lean/SinkhornGradientFlow/Linear/Clauses.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.mean_zero_solution"
+      file: "lean/SinkhornGradientFlow/Nested/LinearizedInverse.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.rowW_spec"
+      file: "lean/SinkhornGradientFlow/Nested/RowPotential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.rowW_minimiser_growth"
+      file: "lean/SinkhornGradientFlow/Nested/RowPotential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.exists_diagonal_decay"
+      file: "lean/SinkhornGradientFlow/Nested/RowPotential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.conjugated_kernel"
+      file: "lean/SinkhornGradientFlow/Nested/RowPotential.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.linearized_operator_decomposition"
+      file: "lean/SinkhornGradientFlow/Linear/Sign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.lin_sign_test"
+      file: "lean/SinkhornGradientFlow/Linear/Sign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.zeroMeans_dense"
+      file: "lean/SinkhornGradientFlow/Linear/ZeroMeansDense.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.plan_expansion_upper"
+      file: "lean/SinkhornGradientFlow/Nested/PlanGainUpper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.plan_expansion"
+      file: "lean/SinkhornGradientFlow/Nested/PlanExpansion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.conditional_mean_entropy"
+      file: "lean/SinkhornGradientFlow/Flow/DisplacedMeanEntropy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.IsProjection.unique"
+      file: "lean/SinkhornGradientFlow/Nested/LimitIdentification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.conditional_moment_bound"
+      file: "lean/SinkhornGradientFlow/Nested/LimitIdentification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.conditional_derivative"
+      file: "lean/SinkhornGradientFlow/Linear/DirectionalLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.displaced_condMean"
+      file: "lean/SinkhornGradientFlow/Nested/DisplacedPlan.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.directional"
+      file: "lean/SinkhornGradientFlow/Linear/DirectionalLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.tendsto_directional"
+      file: "lean/SinkhornGradientFlow/Linear/DirectionalLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Lin.characteristic_limsup_bound"
+      file: "lean/SinkhornGradientFlow/Nested/LinearizedComparison.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.hasFDerivAt_centerVelocity"
+      file: "lean/SinkhornGradientFlow/Strict/CenterOperator.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.weightedForm_fderiv_comm"
+      file: "lean/SinkhornGradientFlow/Strict/CenterOperator.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.weightedForm_fderiv_le"
+      file: "lean/SinkhornGradientFlow/Strict/CenterOperator.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.contDiff_centerVelocity_infty"
+      file: "lean/SinkhornGradientFlow/Nested/CenterVelocitySmooth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.sinkhornDiv_affine_lower"
+      file: "lean/SinkhornGradientFlow/Nested/StrictCenters.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.stability_under_forcing"
+      file: "lean/SinkhornGradientFlow/Strict/StabilityUnderForcing.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.compression"
+      file: "lean/SinkhornGradientFlow/Strict/Compression.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ball_counterexample"
+      file: "lean/SinkhornGradientFlow/Strict/BallCounterexample.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.selfPlan_density"
+      file: "lean/SinkhornGradientFlow/Nested/FactorPlans.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.crossPlan_density"
+      file: "lean/SinkhornGradientFlow/Nested/FactorPlans.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.selfPlan_eq"
+      file: "lean/SinkhornGradientFlow/Nested/FactorPlans.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.crossPlan_eq"
+      file: "lean/SinkhornGradientFlow/Nested/FactorPlans.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.OneTarget.avgC_ne_zero"
+      file: "lean/SinkhornGradientFlow/Strip/Boxes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.OneTarget.factor_extends"
+      file: "lean/SinkhornGradientFlow/Strip/Boxes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure3/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "F11 (core fact); N172, l. 8769"
+      lean: "SGF.dilation"
+      module: "SinkhornGradientFlow.Independent.DilationStatement"
+      status: "proved"
+    - source: "N003, l. 453; N155, l. 7940"
+      lean: "SGF.OneTarget.negative_divergence"
+      module: "SinkhornGradientFlow.Dense.EntropyTarget"
+      status: "proved"
+    - source: "N003, l. 453; N155, l. 7940"
+      lean: "SGF.OneTarget.mixture_initial"
+      module: "SinkhornGradientFlow.Dense.MixtureInitial"
+      status: "proved"
+    - source: "N120, l. 5152; N123, l. 5216; N124, l. 5225; N128, l. 5458"
+      lean: "SGF.Lin.existsUnique_isLinearization"
+      module: "SinkhornGradientFlow.Nested.LinearizedUnique"
+      status: "proved"
+    - source: "N120, l. 5152; N123, l. 5216; N124, l. 5225; N128, l. 5458"
+      lean: "SGF.Lin.isLinearization_iff"
+      module: "SinkhornGradientFlow.Nested.LinearizedUnique"
+      status: "proved"
+    - source: "N121, l. 5161"
+      lean: "SGF.Lin.exists_linearized_operator"
+      module: "SinkhornGradientFlow.Linear.Generator"
+      status: "proved"
+    - source: "N121, l. 5161"
+      lean: "SGF.Lin.linformula_clause"
+      module: "SinkhornGradientFlow.Linear.Clauses"
+      status: "proved"
+    - source: "N121, l. 5161"
+      lean: "SGF.Lin.mean_zero_solution"
+      module: "SinkhornGradientFlow.Nested.LinearizedInverse"
+      status: "proved"
+    - source: "l. 5173–5200"
+      lean: "SGF.Lin.rowW_spec"
+      module: "SinkhornGradientFlow.Nested.RowPotential"
+      status: "proved"
+    - source: "l. 5173–5200"
+      lean: "SGF.Lin.rowW_minimiser_growth"
+      module: "SinkhornGradientFlow.Nested.RowPotential"
+      status: "proved"
+    - source: "l. 5173–5200"
+      lean: "SGF.Lin.exists_diagonal_decay"
+      module: "SinkhornGradientFlow.Nested.RowPotential"
+      status: "proved"
+    - source: "l. 5173–5200"
+      lean: "SGF.Lin.conjugated_kernel"
+      module: "SinkhornGradientFlow.Nested.RowPotential"
+      status: "proved"
+    - source: "N123, l. 5216; N124, l. 5225"
+      lean: "SGF.Lin.linearized_operator_decomposition"
+      module: "SinkhornGradientFlow.Linear.Sign"
+      status: "proved"
+    - source: "N124, l. 5225"
+      lean: "SGF.Lin.lin_sign_test"
+      module: "SinkhornGradientFlow.Linear.Sign"
+      status: "proved"
+    - source: "N126, l. 5306"
+      lean: "SGF.zeroMeans_dense"
+      module: "SinkhornGradientFlow.Linear.ZeroMeansDense"
+      status: "proved"
+    - source: "N126, l. 5306"
+      lean: "SGF.planGain"
+      module: "SinkhornGradientFlow.Nested.PlanGain"
+      status: "definition"
+    - source: "N126, l. 5306"
+      lean: "SGF.plan_expansion_upper"
+      module: "SinkhornGradientFlow.Nested.PlanGainUpper"
+      status: "proved"
+    - source: "N126, l. 5306"
+      lean: "SGF.plan_expansion"
+      module: "SinkhornGradientFlow.Nested.PlanExpansion"
+      status: "proved"
+    - source: "l. 5382–5406"
+      lean: "SGF.Lin.conditional_mean_entropy"
+      module: "SinkhornGradientFlow.Flow.DisplacedMeanEntropy"
+      status: "proved"
+    - source: "l. 5399–5455"
+      lean: "SGF.Lin.IsProjection.unique"
+      module: "SinkhornGradientFlow.Nested.LimitIdentification"
+      status: "proved"
+    - source: "l. 5399–5455"
+      lean: "SGF.Lin.conditional_moment_bound"
+      module: "SinkhornGradientFlow.Nested.LimitIdentification"
+      status: "proved"
+    - source: "N127, l. 5410"
+      lean: "SGF.Lin.conditional_derivative"
+      module: "SinkhornGradientFlow.Linear.DirectionalLimit"
+      status: "proved"
+    - source: "N127, l. 5410"
+      lean: "SGF.displaced_condMean"
+      module: "SinkhornGradientFlow.Nested.DisplacedPlan"
+      status: "proved"
+    - source: "N128, l. 5458"
+      lean: "SGF.Lin.directional"
+      module: "SinkhornGradientFlow.Linear.DirectionalLimit"
+      status: "proved"
+    - source: "N128, l. 5458"
+      lean: "SGF.Lin.tendsto_directional"
+      module: "SinkhornGradientFlow.Linear.DirectionalLimit"
+      status: "proved"
+    - source: "l. 5479–5498"
+      lean: "SGF.Lin.characteristic_limsup_bound"
+      module: "SinkhornGradientFlow.Nested.LinearizedComparison"
+      status: "proved"
+    - source: "N130, l. 5535"
+      lean: "SGF.hasFDerivAt_centerVelocity"
+      module: "SinkhornGradientFlow.Strict.CenterOperator"
+      status: "proved"
+    - source: "N130, l. 5535"
+      lean: "SGF.weightedForm_fderiv_comm"
+      module: "SinkhornGradientFlow.Strict.CenterOperator"
+      status: "proved"
+    - source: "N130, l. 5535"
+      lean: "SGF.weightedForm_fderiv_le"
+      module: "SinkhornGradientFlow.Strict.CenterOperator"
+      status: "proved"
+    - source: "l. 5564–5615, 5871–5919, 6007–6048"
+      lean: "SGF.contDiff_centerVelocity_infty"
+      module: "SinkhornGradientFlow.Nested.CenterVelocitySmooth"
+      status: "proved"
+    - source: "N131, l. 5619"
+      lean: "SGF.sinkhornDiv_affine_lower"
+      module: "SinkhornGradientFlow.Nested.StrictCenters"
+      status: "proved"
+    - source: "Lemma 5.1, l. 5646–5661"
+      lean: "SGF.stability_under_forcing"
+      module: "SinkhornGradientFlow.Strict.StabilityUnderForcing"
+      status: "proved"
+    - source: "Corollary 5.3, l. 5982–5995"
+      lean: "SGF.compression"
+      module: "SinkhornGradientFlow.Strict.Compression"
+      status: "proved"
+    - source: "Corollary 5.4, l. 6068–6073"
+      lean: "SGF.ball_counterexample"
+      module: "SinkhornGradientFlow.Strict.BallCounterexample"
+      status: "proved"
+    - source: "N135, l. 6151"
+      lean: "SGF.selfPlan_density"
+      module: "SinkhornGradientFlow.Nested.FactorPlans"
+      status: "proved"
+    - source: "N135, l. 6151"
+      lean: "SGF.crossPlan_density"
+      module: "SinkhornGradientFlow.Nested.FactorPlans"
+      status: "proved"
+    - source: "N135, l. 6151"
+      lean: "SGF.selfPlan_eq"
+      module: "SinkhornGradientFlow.Nested.FactorPlans"
+      status: "proved"
+    - source: "N135, l. 6151"
+      lean: "SGF.crossPlan_eq"
+      module: "SinkhornGradientFlow.Nested.FactorPlans"
+      status: "proved"
+    - source: "N151, l. 7715"
+      lean: "SGF.OneTarget.avgC_ne_zero"
+      module: "SinkhornGradientFlow.Strip.Boxes"
+      status: "proved"
+    - source: "N151, l. 7715"
+      lean: "SGF.OneTarget.factor_extends"
+      module: "SinkhornGradientFlow.Strip.Boxes"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

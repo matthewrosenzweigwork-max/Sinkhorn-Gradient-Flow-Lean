@@ -1,0 +1,61 @@
+name: Palomar preflight
+
+# Runs the verifier of the Palomar registry (the reusable workflow of PalomarSubmission, mode `full`)
+# on a commit of this repository, once for each comparator configuration. It submits nothing. The
+# reference of the workflow and `pipeline_commit` are the same pinned commit.
+"on":
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full 40-character commit of this repository to verify
+        required: true
+        type: string
+      authorization:
+        description: Your relationship to this repository, as Palomar asks for it, for instance "I am a responsible author or maintainer"
+        required: true
+        type: string
+      group:
+        description: Name of one group, or a regular expression; empty for all
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      names: ${{ steps.names.outputs.names }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.commit }}
+      - id: names
+        env:
+          ONLY: ${{ inputs.group }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, json, os, pathlib, re
+          names = sorted(p.name for p in pathlib.Path("lean/SinkhornGradientFlowComparator").iterdir() if re.fullmatch(os.environ["ONLY"] or ".*", p.name))
+          print("names=" + json.dumps([{"name": n, "id": hashlib.sha256(n.encode()).hexdigest()[:12]} for n in names]))
+          PY
+
+  preflight:
+    name: ${{ matrix.name }}
+    needs: list
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.names) }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ inputs.commit }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"lean/SinkhornGradientFlowComparator/${{ matrix.name }}/comparator.json","project_path":"lean","formalization_metadata_path":"lean/SinkhornGradientFlowComparator/${{ matrix.name }}/formalization.yaml","authorization_relationship":"${{ inputs.authorization }}"}'

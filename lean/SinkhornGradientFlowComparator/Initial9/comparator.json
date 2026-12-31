@@ -1,0 +1,20 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial9.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial9.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.SlowText.Data.graded",
+    "SGF.EndText.confine_polygon_of",
+    "SGF.small_initial_variance_of",
+    "SGF.small_initial_variance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

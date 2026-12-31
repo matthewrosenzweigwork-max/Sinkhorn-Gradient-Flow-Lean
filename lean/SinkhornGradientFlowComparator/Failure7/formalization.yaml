@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lyapunov stability and failure of convergence for the Sinkhorn gradient flow, part 7 of 7 (steps of the proofs around Proposition 5.5)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Proposition 5.5 is stated again as the
+    result to which this part of the paper leads: From a periodic cubature and a trigonometric polynomial with
+    prescribed critical points one obtains non-Gaussian analytic targets, arbitrarily close to a given background
+    density, with strict finite equilibria. The configuration states 11 steps of the text, the proofs and the
+    appendices (l. 6464 to 6632 of the manuscript), for example: cutoff factors c_X in the truncation; residual of
+    the truncated self factor; placement of the sites at critical points by Brouwer; the target p_a; W_2 convergence
+    s_a, p_a -> b_u.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 11 declarations of this configuration that the metadata lists. Proposition 5.5 is stated here
+    again and listed in another configuration. The count of open proofs refers to the library and the Solution; in
+    the Challenge every proof is replaced by `sorry` on purpose, except those of two lemmas, which hold by `rfl`. The
+    other results of the paper are in the other configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.ArraySpec.smallJets_c"
+      file: "lean/SinkhornGradientFlow/Background/SpecFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.factor_bounds"
+      file: "lean/SinkhornGradientFlow/Background/SpecFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.residual"
+      file: "lean/SinkhornGradientFlow/Background/SpecFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.inward"
+      file: "lean/SinkhornGradientFlow/Background/Critical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.exists_critical"
+      file: "lean/SinkhornGradientFlow/Background/Critical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.critical_sites_strict"
+      file: "lean/SinkhornGradientFlow/Background/CutSitesStrict.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.exists_laws"
+      file: "lean/SinkhornGradientFlow/Background/ArrayLaws.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.logV_small"
+      file: "lean/SinkhornGradientFlow/Background/LogRatio.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.ArraySpec.tendsto_first"
+      file: "lean/SinkhornGradientFlow/Background/Convergence.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.exists_pair"
+      file: "lean/SinkhornGradientFlow/Background/CutFirstC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.critical_pair"
+      file: "lean/SinkhornGradientFlow/Background/CutCriticalPair.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure7/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "N140, l. 6464"
+      lean: "SGF.ArraySpec.smallJets_c"
+      module: "SinkhornGradientFlow.Background.SpecFamily"
+      status: "proved"
+    - source: "N140, l. 6464"
+      lean: "SGF.ArraySpec.factor_bounds"
+      module: "SinkhornGradientFlow.Background.SpecFamily"
+      status: "proved"
+    - source: "N141, l. 6560"
+      lean: "SGF.ArraySpec.residual"
+      module: "SinkhornGradientFlow.Background.SpecFamily"
+      status: "proved"
+    - source: "N142, l. 6605"
+      lean: "SGF.ArraySpec.inward"
+      module: "SinkhornGradientFlow.Background.Critical"
+      status: "proved"
+    - source: "N142, l. 6605"
+      lean: "SGF.ArraySpec.exists_critical"
+      module: "SinkhornGradientFlow.Background.Critical"
+      status: "proved"
+    - source: "N142, l. 6605"
+      lean: "SGF.Arr.critical_sites_strict"
+      module: "SinkhornGradientFlow.Background.CutSitesStrict"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.ArraySpec.exists_laws"
+      module: "SinkhornGradientFlow.Background.ArrayLaws"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.ArraySpec.logV_small"
+      module: "SinkhornGradientFlow.Background.LogRatio"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.ArraySpec.tendsto_first"
+      module: "SinkhornGradientFlow.Background.Convergence"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.Arr.exists_pair"
+      module: "SinkhornGradientFlow.Background.CutFirstC"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.Arr.critical_pair"
+      module: "SinkhornGradientFlow.Background.CutCriticalPair"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

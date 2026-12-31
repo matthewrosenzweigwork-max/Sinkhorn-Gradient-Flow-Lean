@@ -1,0 +1,468 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Particle steps up to one for the Sinkhorn divergence on the line, part 3 of 5 (steps of the proofs around Theorem 2.10)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Theorem 2.10 is stated again as the result
+    to which this part of the paper leads: On the line, from the standard Gaussian initial law, for centered targets
+    exp(-U) with 1/2 <= U'' <= 2 and 0 < eps <= min(1, Var(p)), the iteration with constant step 0 < h <= 1 stays
+    within C sqrt(eps) in W_2 of the unregularized iteration, uniformly in the iteration index and the step, with an
+    absolute constant C: deterministically for the population iteration, and with probability tending to one as N and
+    M tend to infinity, at each fixed admissible eps, for the empirical iteration. The configuration states 40 steps
+    of the text, the proofs and the appendices (l. 8460 to 14726 of the manuscript), for example: the suprema and
+    infima over steps and iterations are measurable, by continuity in the steps and the samples; q = g_b b, the
+    formula for g_b, and B(x) as a quotient of integrals against b; averaged self mean at far positions is z+o(z);
+    empirical tail bound beyond the largest observation; trimmed positions within C/L of x_*.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 40 declarations of this configuration that the metadata lists. Theorem 2.10 is stated here again
+    and listed in another configuration. The count of open proofs refers to the library and the Solution; in the
+    Challenge every proof is replaced by `sorry` on purpose. The other results of the paper are in the other
+    configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.StepText.uniform_prefix_measurable"
+      file: "lean/SinkhornGradientFlow/Flow/PrefixEvent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.StepText.gaussian_pair"
+      file: "lean/SinkhornGradientFlow/Flow/GaussPairText.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.IterationText.self_plan_moments"
+      file: "lean/SinkhornGradientFlow/Flow/IterMoments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.eq_withDensity_factor"
+      file: "lean/SinkhornGradientFlow/Admissible/SelfFactor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.selfDisp_eq"
+      file: "lean/SinkhornGradientFlow/Admissible/SelfFactor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.barrier_far"
+      file: "lean/SinkhornGradientFlow/Violation/BarrierFar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.sample_average"
+      file: "lean/SinkhornGradientFlow/Violation/SampleAverage.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.cross_tail"
+      file: "lean/SinkhornGradientFlow/Violation/CrossTail.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.tail_gap"
+      file: "lean/SinkhornGradientFlow/Violation/TailGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.mass_beyond"
+      file: "lean/SinkhornGradientFlow/Violation/MassBeyond.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.barrier"
+      file: "lean/SinkhornGradientFlow/Violation/BarrierProof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.barrier_event"
+      file: "lean/SinkhornGradientFlow/Violation/BarrierEvent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.cross_far"
+      file: "lean/SinkhornGradientFlow/Violation/CrossFar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.emp_outer"
+      file: "lean/SinkhornGradientFlow/Violation/EmpOuter.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_of_target"
+      file: "lean/SinkhornGradientFlow/Independent/LooseClass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_taylor"
+      file: "lean/SinkhornGradientFlow/Independent/LooseClass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_bounds"
+      file: "lean/SinkhornGradientFlow/Independent/LooseClass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_compact"
+      file: "lean/SinkhornGradientFlow/Independent/LooseClass.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.cuts_converge"
+      file: "lean/SinkhornGradientFlow/Independent/LooseCuts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.second_end_converge"
+      file: "lean/SinkhornGradientFlow/Independent/LooseCuts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.data_converge"
+      file: "lean/SinkhornGradientFlow/Independent/LooseData.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_mode"
+      file: "lean/SinkhornGradientFlow/Independent/LooseMills.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_mills"
+      file: "lean/SinkhornGradientFlow/Independent/LooseMills.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_quantile_orders"
+      file: "lean/SinkhornGradientFlow/Independent/LooseMills.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_quantile_derivatives"
+      file: "lean/SinkhornGradientFlow/Independent/LooseQuantile.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_translation"
+      file: "lean/SinkhornGradientFlow/Independent/LooseTranslation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_covariance"
+      file: "lean/SinkhornGradientFlow/Independent/LooseTranslation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_cellosc"
+      file: "lean/SinkhornGradientFlow/Independent/LoosePartition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_thirds"
+      file: "lean/SinkhornGradientFlow/Independent/LoosePartition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_end_orders"
+      file: "lean/SinkhornGradientFlow/Independent/LoosePartition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_local_derivatives"
+      file: "lean/SinkhornGradientFlow/Independent/LooseLocal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_row"
+      file: "lean/SinkhornGradientFlow/Independent/LooseRow.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_secant"
+      file: "lean/SinkhornGradientFlow/Independent/LooseSecant.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.LimitText.loose_cross_mean_bound"
+      file: "lean/SinkhornGradientFlow/Independent/LooseCross.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.x_mem"
+      file: "lean/SinkhornGradientFlow/Violation/ChainBasic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.RankData.signed"
+      file: "lean/SinkhornGradientFlow/Violation/SignedMoment.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Ranks3/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "N169, l. 8460"
+      lean: "SGF.StepText.uniform_prefix_measurable"
+      module: "SinkhornGradientFlow.Flow.PrefixEvent"
+      status: "proved"
+    - source: "l. 8535–8561"
+      lean: "SGF.StepText.gaussian_pair"
+      module: "SinkhornGradientFlow.Flow.GaussPairText"
+      status: "proved"
+    - source: "N258, l. 12072"
+      lean: "SGF.IterationText.self_plan_moments"
+      module: "SinkhornGradientFlow.Flow.IterMoments"
+      status: "proved"
+    - source: "N262, l. 12178"
+      lean: "SGF.factorSum"
+      module: "SinkhornGradientFlow.Admissible.SelfFactor"
+      status: "definition"
+    - source: "N262, l. 12178"
+      lean: "SGF.eq_withDensity_factor"
+      module: "SinkhornGradientFlow.Admissible.SelfFactor"
+      status: "proved"
+    - source: "N262, l. 12178"
+      lean: "SGF.selfDisp_eq"
+      module: "SinkhornGradientFlow.Admissible.SelfFactor"
+      status: "proved"
+    - source: "N270, l. 12381"
+      lean: "SGF.RankData.barrier_far"
+      module: "SinkhornGradientFlow.Violation.BarrierFar"
+      status: "proved"
+    - source: "N270, l. 12381; N273, l. 12480"
+      lean: "SGF.RankData.sample_average"
+      module: "SinkhornGradientFlow.Violation.SampleAverage"
+      status: "proved"
+    - source: "N270, l. 12381; N273, l. 12480"
+      lean: "SGF.RankData.cross_tail"
+      module: "SinkhornGradientFlow.Violation.CrossTail"
+      status: "proved"
+    - source: "N270, l. 12381; N273, l. 12480"
+      lean: "SGF.RankData.tail_gap"
+      module: "SinkhornGradientFlow.Violation.TailGap"
+      status: "proved"
+    - source: "N270, l. 12381; N273, l. 12480"
+      lean: "SGF.RankData.mass_beyond"
+      module: "SinkhornGradientFlow.Violation.MassBeyond"
+      status: "proved"
+    - source: "N270, l. 12381; N273, l. 12480"
+      lean: "SGF.RankData.barrier"
+      module: "SinkhornGradientFlow.Violation.BarrierProof"
+      status: "proved"
+    - source: "N270, l. 12381"
+      lean: "SGF.RankData.barrier_event"
+      module: "SinkhornGradientFlow.Violation.BarrierEvent"
+      status: "proved"
+    - source: "N271, l. 12397"
+      lean: "SGF.RankData.cross_far"
+      module: "SinkhornGradientFlow.Violation.CrossFar"
+      status: "proved"
+    - source: "N272, l. 12419"
+      lean: "SGF.RankData.emp_outer"
+      module: "SinkhornGradientFlow.Violation.EmpOuter"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.loose_of_target"
+      module: "SinkhornGradientFlow.Independent.LooseClass"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.loose_taylor"
+      module: "SinkhornGradientFlow.Independent.LooseClass"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.loose_bounds"
+      module: "SinkhornGradientFlow.Independent.LooseClass"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_compact"
+      module: "SinkhornGradientFlow.Independent.LooseClass"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.cuts_converge"
+      module: "SinkhornGradientFlow.Independent.LooseCuts"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.second_end_converge"
+      module: "SinkhornGradientFlow.Independent.LooseCuts"
+      status: "proved"
+    - source: "N300, l. 13487"
+      lean: "SGF.LimitText.data_converge"
+      module: "SinkhornGradientFlow.Independent.LooseData"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_mode"
+      module: "SinkhornGradientFlow.Independent.LooseMills"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_mills"
+      module: "SinkhornGradientFlow.Independent.LooseMills"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_quantile_orders"
+      module: "SinkhornGradientFlow.Independent.LooseMills"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_quantile_derivatives"
+      module: "SinkhornGradientFlow.Independent.LooseQuantile"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_translation"
+      module: "SinkhornGradientFlow.Independent.LooseTranslation"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_covariance"
+      module: "SinkhornGradientFlow.Independent.LooseTranslation"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_cellosc"
+      module: "SinkhornGradientFlow.Independent.LoosePartition"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_thirds"
+      module: "SinkhornGradientFlow.Independent.LoosePartition"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_end_orders"
+      module: "SinkhornGradientFlow.Independent.LoosePartition"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_local_derivatives"
+      module: "SinkhornGradientFlow.Independent.LooseLocal"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_row"
+      module: "SinkhornGradientFlow.Independent.LooseRow"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_secant"
+      module: "SinkhornGradientFlow.Independent.LooseSecant"
+      status: "proved"
+    - source: "N300, l. 13487; l. 13493"
+      lean: "SGF.LimitText.loose_cross_mean_bound"
+      module: "SinkhornGradientFlow.Independent.LooseCross"
+      status: "proved"
+    - source: "N321, l. 14099"
+      lean: "SGF.RankData.Branch"
+      module: "SinkhornGradientFlow.Violation.MainBranch"
+      status: "definition"
+    - source: "N330, l. 14334"
+      lean: "SGF.RankData.x_mem"
+      module: "SinkhornGradientFlow.Violation.ChainBasic"
+      status: "proved"
+    - source: "N334, l. 14344"
+      lean: "SGF.RankData.Chain"
+      module: "SinkhornGradientFlow.Violation.Setting"
+      status: "definition"
+    - source: "N335, l. 14366"
+      lean: "SGF.rowFactor"
+      module: "SinkhornGradientFlow.Admissible.SelfFactor"
+      status: "definition"
+    - source: "N344, l. 14726; N346, l. 14732"
+      lean: "SGF.RankData.signed"
+      module: "SinkhornGradientFlow.Violation.SignedMoment"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.

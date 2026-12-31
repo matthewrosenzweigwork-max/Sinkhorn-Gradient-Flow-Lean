@@ -1,0 +1,46 @@
+module
+
+public import SinkhornGradientFlow.Background.ArrayBounds
+public import SinkhornGradientFlow.Background.ArrayFactors
+public import SinkhornGradientFlow.Background.ArrayFamily
+public import SinkhornGradientFlow.Background.ArrayFourier
+public import SinkhornGradientFlow.Background.ArrayLaws
+public import SinkhornGradientFlow.Background.ArrayNodes
+public import SinkhornGradientFlow.Background.ArrayScale
+public import SinkhornGradientFlow.Background.BackgroundDensity
+public import SinkhornGradientFlow.Background.BackgroundMain
+public import SinkhornGradientFlow.Background.Convergence
+public import SinkhornGradientFlow.Background.CorrFamily
+public import SinkhornGradientFlow.Background.Correction
+public import SinkhornGradientFlow.Background.Critical
+public import SinkhornGradientFlow.Background.CutCriticalPair
+public import SinkhornGradientFlow.Background.CutData
+public import SinkhornGradientFlow.Background.CutDefs
+public import SinkhornGradientFlow.Background.CutFirstC
+public import SinkhornGradientFlow.Background.CutRowAux
+public import SinkhornGradientFlow.Background.CutRowPair
+public import SinkhornGradientFlow.Background.CutSitesStrict
+public import SinkhornGradientFlow.Background.CutStrict
+public import SinkhornGradientFlow.Background.GoodScale
+public import SinkhornGradientFlow.Background.Jets
+public import SinkhornGradientFlow.Background.LogFactor
+public import SinkhornGradientFlow.Background.LogRatio
+public import SinkhornGradientFlow.Background.Poisson
+public import SinkhornGradientFlow.Background.Residual
+public import SinkhornGradientFlow.Background.ResidualBound
+public import SinkhornGradientFlow.Background.ResidualFamily
+public import SinkhornGradientFlow.Background.SiteSum
+public import SinkhornGradientFlow.Background.Spec
+public import SinkhornGradientFlow.Background.SpecFamily
+public import SinkhornGradientFlow.Background.Wave
+public import SinkhornGradientFlow.Background.WaveHeat
+public import SinkhornGradientFlow.Defs.Basic
+public import SinkhornGradientFlow.Defs.Shared
+public import SinkhornGradientFlow.DefsB.Keys
+public import SinkhornGradientFlow.DefsB.Rest1
+public import SinkhornGradientFlow.Plans.ConditionalMean
+
+/-!
+The theorems of `Challenge.lean` are proved in the library `SinkhornGradientFlow`, under the same names and from the same definitions. This file imports the
+modules that contain them. `lake comparator` checks that every statement and every definition behind it is the same on both sides, and checks the proofs.
+-/

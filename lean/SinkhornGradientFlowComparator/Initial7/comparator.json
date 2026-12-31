@@ -1,0 +1,35 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial7.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial7.Solution",
+  "theorem_names": [
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.SlowText.Data.initial_bounds",
+    "SGF.SlowText.Data.exists_run",
+    "SGF.SlowText.Data.stays",
+    "SGF.SlowText.Data.signal_split",
+    "SGF.SlowText.Data.curve_field",
+    "SGF.SlowText.Data.tracking_coefficients",
+    "SGF.SlowText.Data.tracking",
+    "SGF.SlowText.Data.label_decay",
+    "SGF.SlowText.Data.block_confined",
+    "SGF.SlowText.Data.constraint_rate",
+    "SGF.SlowText.Data.integral_equation_all",
+    "SGF.SlowText.Data.integral_equation",
+    "SGF.SlowText.Data.zero_mean_part",
+    "SGF.SlowText.Data.damped_field",
+    "SGF.SlowText.Data.approach",
+    "SGF.SlowText.Data.linear_decay",
+    "SGF.SlowText.Data.damped_contraction",
+    "SGF.SlowText.Data.late_confinement",
+    "SGF.SlowText.Data.no_contact",
+    "SGF.small_initial_variance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

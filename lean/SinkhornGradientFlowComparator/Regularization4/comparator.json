@@ -1,0 +1,30 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Regularization4.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Regularization4.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.UnifVar.exists_band_sub_ρ_le",
+    "SGF.UnifVar.rateJet_c",
+    "SGF.UnifVar.rateJet_κ",
+    "SGF.UnifVar.ρ_ge",
+    "SGF.UnifVar.residual",
+    "SGF.UnifVar.factor_bounds",
+    "SGF.ok_mesh",
+    "SGF.ArraySpec.jetLe_ρt_linear",
+    "SGF.ArraySpec.contDiff_ρ_quot",
+    "SGF.ArraySpec.jetLe_logV",
+    "SGF.UnifVar.rateJet_logL",
+    "SGF.UnifVar.eventually_separated",
+    "SGF.mesh_index",
+    "SGF.sharp_regularization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

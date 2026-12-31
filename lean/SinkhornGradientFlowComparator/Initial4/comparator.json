@@ -1,0 +1,33 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial4.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial4.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.memLp_condMean_comp",
+    "SGF.existsUnique_logPartition",
+    "SGF.moment_expansion",
+    "SGF.rankIter_quantile",
+    "SGF.code_array",
+    "SGF.code_target",
+    "SGF.code_target_cond",
+    "SGF.fast_orbit",
+    "SGF.StartText.scalar_rows",
+    "SGF.StartText.perturbed_target",
+    "SGF.StartText.perturbed_curvature",
+    "SGF.StartText.lifted_plan",
+    "SGF.StartText.trial_plan",
+    "SGF.StartText.tilted_rows",
+    "SGF.StartText.start_response",
+    "SGF.StartText.residual_estimate",
+    "SGF.StartText.approx_trajectory_nonneg",
+    "SGF.StartText.approx_trajectory",
+    "SGF.StartText.startup_end",
+    "SGF.startup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

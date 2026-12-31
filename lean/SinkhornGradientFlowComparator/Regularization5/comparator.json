@@ -1,0 +1,29 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Regularization5.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Regularization5.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.sharp_regularization",
+    "SGF.MeshText.transforms",
+    "SGF.MeshText.lower_bound",
+    "SGF.MeshText.interior_region",
+    "SGF.MeshText.exterior_integral",
+    "SGF.MeshText.factors_smooth",
+    "SGF.MeshText.truncated_transform",
+    "SGF.MeshText.exists_large",
+    "SGF.MeshText.residual",
+    "SGF.MeshText.log_ratio_at_sites",
+    "SGF.MeshText.last_logarithm",
+    "SGF.MeshText.strict_target_and_log_ratio",
+    "SGF.MeshText.loss"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Initial8.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Initial8.Solution",
+  "theorem_names": [
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.existsUnique_logPartition",
+    "SGF.SlowText.Data.breg_zero",
+    "SGF.SlowText.Data.top_bounded",
+    "SGF.SlowText.Data.q_top",
+    "SGF.SlowText.Data.energy_gradient",
+    "SGF.SlowText.Data.linear_part",
+    "SGF.SlowText.Data.gradient_expansion",
+    "SGF.SlowText.Data.gradient_flow",
+    "SGF.SlowText.Data.rough",
+    "SGF.SlowText.Data.slow_energy",
+    "SGF.SlowText.Data.initial_energy",
+    "SGF.SlowText.Data.energy_decay",
+    "SGF.SlowText.Data.speed",
+    "SGF.small_initial_variance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

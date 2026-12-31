@@ -1,0 +1,27 @@
+name = "SinkhornGradientFlow"
+version = "1.0.0"
+defaultTargets = ["SinkhornGradientFlow"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+# Small proofs inside definitions and statements get no names that depend on the file; needed for lake comparator, see docs/VERIFICATION.md
+backward.proofsInPublic = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a" # v4.37.0
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8" # v4.37.0
+
+[[lean_lib]]
+name = "SinkhornGradientFlow"
+globs = ["SinkhornGradientFlow", "SinkhornGradientFlow.+"]
+
+[[lean_lib]]
+name = "SinkhornGradientFlowComparator"
+globs = ["SinkhornGradientFlowComparator.+"]

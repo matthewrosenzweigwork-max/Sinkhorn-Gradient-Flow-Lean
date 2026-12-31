@@ -1,0 +1,38 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Failure4.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Failure4.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.isProbabilityMeasure_discreteMeasure",
+    "SGF.hasFiniteMoment_discreteMeasure",
+    "SGF.strict_transfer",
+    "SGF.exists_band_sub_le",
+    "SGF.exists_array_sub_bandH_le",
+    "SGF.analytic_fam",
+    "SGF.smallJets_fam",
+    "SGF.exists_band_sub_ρ_le",
+    "SGF.background_complex",
+    "SGF.OneTarget.background_box",
+    "SGF.Arr.retained_coefficients",
+    "SGF.Arr.motion_transform",
+    "SGF.Arr.parameter_limits",
+    "SGF.Arr.array_geometry",
+    "SGF.Arr.low_frequency",
+    "SGF.Arr.array_coefficients",
+    "SGF.Arr.motion_effect",
+    "SGF.Arr.ratio_bound_tendsto",
+    "SGF.Arr.array_entire",
+    "SGF.Arr.motion_total_variation",
+    "SGF.Arr.residual_exponents",
+    "SGF.Arr.hessian_variation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "challenge_module": "SinkhornGradientFlowComparator.Regularization3.Challenge",
+  "solution_module": "SinkhornGradientFlowComparator.Regularization3.Solution",
+  "theorem_names": [
+    "SGF.hasFiniteMoment_map",
+    "SGF.isProbabilityMeasure_empiricalMeasure",
+    "SGF.hasFiniteMoment_empiricalMeasure",
+    "SGF.existsUnique_conditionalMean",
+    "SGF.hasFiniteMoment_step",
+    "SGF.isProbabilityMeasure_discreteMeasure",
+    "SGF.hasFiniteMoment_discreteMeasure",
+    "SGF.exists_band_sub_unif",
+    "SGF.exists_array_sub_bandH_unif",
+    "SGF.exists_bandCorr_unif",
+    "SGF.sharp_regularization",
+    "SGF.separated_approx",
+    "SGF.dense_separatedPots",
+    "SGF.exists_target_of_dense",
+    "SGF.SingleText.separated_approx_margins",
+    "SGF.SingleText.dense_lowerPots",
+    "SGF.ball_kept",
+    "SGF.MeshText.lattice_separation",
+    "SGF.MeshText.exists_full",
+    "SGF.MeshText.truncation_geometry",
+    "SGF.MeshText.low_frequency",
+    "SGF.MeshText.fourier_mass",
+    "SGF.MeshText.high_frequency",
+    "SGF.MeshText.exists_inverse",
+    "SGF.MeshText.second_factor_change",
+    "SGF.MeshText.factor_bound",
+    "SGF.MeshText.factors_bounded"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

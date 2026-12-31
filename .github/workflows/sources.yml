@@ -1,0 +1,20 @@
+name: Sources
+
+# Text checks without Lean, on every push and pull request. The build and the Comparator are started by hand.
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 lean/scripts/check-sources.py
+      - run: cd paper && sha256sum -c SHA256SUMS

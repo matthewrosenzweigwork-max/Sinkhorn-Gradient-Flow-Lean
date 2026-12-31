@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lyapunov stability and failure of convergence for the Sinkhorn gradient flow, part 4 of 7 (Theorem 5.2)"
+  description: >-
+    A Lean 4 formalization, with Mathlib and Tau Ceti, of results from the paper "Convergence and nonconvergence of
+    the Wasserstein gradient flow of the Sinkhorn divergence" by M. Rosenzweig. The paper studies the Wasserstein
+    gradient flow of the Sinkhorn divergence S_eps(., p) for the quadratic cost on R^d, and its approximation by
+    gradient descent for N particles with M fixed samples of the target p. Theorem 5.2: Near a strict finite
+    equilibrium the flow and the particle iteration stay concentrated near its sites, so a test function separates
+    them from the target for all time, uniformly in nearby targets, regularization parameters and steps. It also
+    states 20 further claims of the text, the proofs and the appendices (l. 6368 to 7825 of the manuscript), for
+    example: low-frequency Fourier estimate; high-frequency Fourier estimate; truncation error of the array;
+    placement of the sites at critical points by Brouwer; cutoff factors c_X in the truncation.
+  authors:
+    - "Matthew Rosenzweig"
+  responsible_maintainers:
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.OC", "math.PR", "stat.ML"]
+  msc2020: ["49Q22", "35Q49", "60B10", "65C35"]
+
+sources:
+  - title: "Convergence and nonconvergence of the Wasserstein gradient flow of the Sinkhorn divergence"
+    authors:
+      - "Matthew Rosenzweig"
+    type: "paper"
+    id: "https://hexagonmath.org/2612.09622v1"
+    location: "Hexagon 2612.09622, version 1; paper/tex/Sinkhorn_Final_20261227_1219_MST.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Line numbers refer to the TeX file, which is byte for byte the source file of version 1 on Hexagon (December
+      27, 2026). The title page says that the author directed the work and that OpenAI's Astra-6.3 wrote the paper.
+      The differences between the formal and the printed statements and proofs are listed in
+      docs/ERRATA-AND-DEVIATIONS.md.
+    license: "copy in this repository: all rights reserved by the author, see paper/README.md, not covered by the Apache-2.0 license of the code; record on Hexagon: HEX NOAI 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib-no-ai-training/1.0/), a non-exclusive license to Hexagon without permission for AI training"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Complete for the 21 declarations of this configuration that the metadata lists. The count of open proofs refers
+    to the library and the Solution; in the Challenge every proof is replaced by `sorry` on purpose. The other
+    results of the paper are in the other configurations of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SGF.strict_transfer"
+      file: "lean/SinkhornGradientFlow/Strict/StrictTransfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.exists_array_sub_bandH_le"
+      file: "lean/SinkhornGradientFlow/Background/ArrayFactors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.analytic_fam"
+      file: "lean/SinkhornGradientFlow/Background/ArrayFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.smallJets_fam"
+      file: "lean/SinkhornGradientFlow/Background/ArrayFamily.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.parameter_limits"
+      file: "lean/SinkhornGradientFlow/Background/CutRowArray.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.array_geometry"
+      file: "lean/SinkhornGradientFlow/Background/CutRowArray.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.low_frequency"
+      file: "lean/SinkhornGradientFlow/Background/CutRowArray.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.array_coefficients"
+      file: "lean/SinkhornGradientFlow/Background/CutRowMotion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.motion_effect"
+      file: "lean/SinkhornGradientFlow/Background/CutRowMotion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.exists_band_sub_le"
+      file: "lean/SinkhornGradientFlow/Background/ArrayFactors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.exists_band_sub_ρ_le"
+      file: "lean/SinkhornGradientFlow/Background/ArrayError.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.motion_total_variation"
+      file: "lean/SinkhornGradientFlow/Background/CutRowFourier.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.residual_exponents"
+      file: "lean/SinkhornGradientFlow/Background/CutRowExponent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.hessian_variation"
+      file: "lean/SinkhornGradientFlow/Background/CutRowConcave.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.ratio_bound_tendsto"
+      file: "lean/SinkhornGradientFlow/Independent/CutRatio.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.array_entire"
+      file: "lean/SinkhornGradientFlow/Background/CutLawC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.background_complex"
+      file: "lean/SinkhornGradientFlow/Background/ComplexMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.OneTarget.background_box"
+      file: "lean/SinkhornGradientFlow/Strip/Boxes.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.retained_coefficients"
+      file: "lean/SinkhornGradientFlow/Background/CutMotionC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+    - declaration: "SGF.Arr.motion_transform"
+      file: "lean/SinkhornGradientFlow/Background/CutMotionC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/SinkhornGradientFlowComparator/Failure4/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+      framework: "Claude Code, directed by Matthew Rosenzweig."
+      tool_setup: >-
+        Lean 4.37.0, Tau Ceti v4.37.0 and the Mathlib revision which it uses. The statements were compared with the
+        paper by agents that had not written them; those of the numbered results, with the definitions behind them,
+        were approved by the author. Each proof was reviewed by an agent that had not written it.
+      cost:
+        spend_usd: "not separately tracked"
+  notes: >-
+    The Lean code and the documentation were written by the listed system. The paper was written by OpenAI's
+    Astra-6.3 under the direction of the author, as its title page says. Every proof is checked by the Lean kernel.
+
+fidelity:
+  divergences: >-
+    See docs/ERRATA-AND-DEVIATIONS.md. One printed sentence, the last one of Proposition C.11, is false as it stands;
+    it is proved with one additional hypothesis, and the counterexample is proved as well. Conventions such as d >= 1
+    and outer measures for failure probabilities are listed there. Many proofs take another route than the printed
+    ones; the steps that were replaced are listed in docs/REPLACED-STEPS.md.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with the paper by AI agents that had not written them. This is not external peer
+    review.
+
+alignment:
+  namespace: "SGF"
+  correspondence_table: "docs/CORRESPONDENCE.md"
+  statements:
+    - source: "Theorem 5.2, l. 5732–5767; N132, l. 5750"
+      lean: "SGF.strict_transfer"
+      module: "SinkhornGradientFlow.Strict.StrictTransfer"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.exists_array_sub_bandH_le"
+      module: "SinkhornGradientFlow.Background.ArrayFactors"
+      status: "proved"
+    - source: "N138, l. 6368; N139, l. 6370; N218, l. 10116"
+      lean: "SGF.analytic_fam"
+      module: "SinkhornGradientFlow.Background.ArrayFamily"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.smallJets_fam"
+      module: "SinkhornGradientFlow.Background.ArrayFamily"
+      status: "proved"
+    - source: "N138, l. 6368; N142, l. 6605"
+      lean: "SGF.Arr.parameter_limits"
+      module: "SinkhornGradientFlow.Background.CutRowArray"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.Arr.array_geometry"
+      module: "SinkhornGradientFlow.Background.CutRowArray"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.Arr.low_frequency"
+      module: "SinkhornGradientFlow.Background.CutRowArray"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.Arr.array_coefficients"
+      module: "SinkhornGradientFlow.Background.CutRowMotion"
+      status: "proved"
+    - source: "N138, l. 6368"
+      lean: "SGF.Arr.motion_effect"
+      module: "SinkhornGradientFlow.Background.CutRowMotion"
+      status: "proved"
+    - source: "N139, l. 6370"
+      lean: "SGF.exists_band_sub_le"
+      module: "SinkhornGradientFlow.Background.ArrayFactors"
+      status: "proved"
+    - source: "N139, l. 6370"
+      lean: "SGF.exists_band_sub_ρ_le"
+      module: "SinkhornGradientFlow.Background.ArrayError"
+      status: "proved"
+    - source: "N140, l. 6464"
+      lean: "SGF.famC"
+      module: "SinkhornGradientFlow.Background.ResidualFamily"
+      status: "definition"
+    - source: "N140, l. 6464"
+      lean: "SGF.Arr.motion_total_variation"
+      module: "SinkhornGradientFlow.Background.CutRowFourier"
+      status: "proved"
+    - source: "N141, l. 6560"
+      lean: "SGF.Arr.residual_exponents"
+      module: "SinkhornGradientFlow.Background.CutRowExponent"
+      status: "proved"
+    - source: "N142, l. 6605"
+      lean: "SGF.Arr.hessian_variation"
+      module: "SinkhornGradientFlow.Background.CutRowConcave"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.Arr.ratio_bound_tendsto"
+      module: "SinkhornGradientFlow.Independent.CutRatio"
+      status: "proved"
+    - source: "N143, l. 6632"
+      lean: "SGF.Arr.array_entire"
+      module: "SinkhornGradientFlow.Background.CutLawC"
+      status: "proved"
+    - source: "N153, l. 7825"
+      lean: "SGF.background_complex"
+      module: "SinkhornGradientFlow.Background.ComplexMain"
+      status: "proved"
+    - source: "N153, l. 7825"
+      lean: "SGF.OneTarget.background_box"
+      module: "SinkhornGradientFlow.Strip.Boxes"
+      status: "proved"
+    - source: "N153, l. 7825"
+      lean: "SGF.Arr.retained_coefficients"
+      module: "SinkhornGradientFlow.Background.CutMotionC"
+      status: "proved"
+    - source: "N153, l. 7825"
+      lean: "SGF.Arr.motion_transform"
+      module: "SinkhornGradientFlow.Background.CutMotionC"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and Tau Ceti.
